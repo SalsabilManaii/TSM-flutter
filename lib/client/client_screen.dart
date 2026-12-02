@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/client/demande_declare.dart';
-import 'package:flutter_application_1/technicien/technicien.dart';
+import 'package:flutter_application_1/technicien/mesdemandes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -52,7 +52,7 @@ class ClientScreen extends StatelessWidget {
         children: [
           const Text("Bienvenue dans votre espace client.",style: TextStyle(fontSize: 15, color: Colors.grey),),
 
-          const SizedBox(height: 25),
+      const SizedBox(height: 25),
 
           Card(
             elevation: 4,
@@ -94,21 +94,20 @@ class ClientScreen extends StatelessWidget {
                     icon: const Icon(Icons.add),
                     label: const Text("Déclarer une panne"),
                   ),
-
-          const SizedBox(height: 12),
-
           ElevatedButton.icon(
             onPressed: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const Technicien(technicienId: 1),
+                  builder: (context) => DemandesScreen(clientId: clientId),
                 ),
               );
             },
-            icon: const Icon(Icons.engineering),
-            label: const Text("Espace technicien"),
+            icon: const Icon(Icons.assignment),
+            label: const Text("Mes demandes"),
           ),
+
+          const SizedBox(height: 12),
         ],
       ),
     );
