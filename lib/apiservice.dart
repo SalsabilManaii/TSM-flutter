@@ -3,6 +3,18 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_application_1/models/demande.dart';
 
 class ApiService {
+  static Future<List<Demande>> getDemandes(int clientId) async {
+    String url = 'http://10.0.2.2:8080/api/demandes/client/$clientId';
+    final response =
+        await http.get(Uri.parse(url)).timeout(Duration(seconds: 10));
+    final data = jsonDecode(response.body);
+    final List<Demande> demandes = [];
+    for (var element in data) {
+      demandes.add(Demande.fromJson(element));
+    }
+    return demandes;
+  }
+
   static Future<List<Demande>> getAllDemandes() async {
     String url = 'http://10.0.2.2:8080/api/demandes';
     final response =
@@ -36,3 +48,4 @@ class ApiService {
         .timeout(Duration(seconds: 10));
   }
 }
+
