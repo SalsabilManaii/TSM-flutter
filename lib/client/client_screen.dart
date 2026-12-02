@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/client/demande_declare.dart';
-import 'package:flutter_application_1/technicien/mesdemandes.dart';
+import 'package:flutter_application_1/services/mesdemandes.dart';
 
 void main() {
   runApp(const MyApp());
