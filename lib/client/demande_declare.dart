@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/apiservice.dart';
 import 'package:flutter_application_1/models/demande.dart';
-
-class DemandeScreen extends StatefulWidget {
-  const DemandeScreen({super.key});
+import 'package:flutter_application_1/services/mesdemandes.dart';
+class DemandeDeclare extends StatefulWidget {
+  const DemandeDeclare({super.key});
 
   @override
-  State<DemandeScreen> createState() => _DemandeScreenState();
+  State<DemandeDeclare> createState() => _DemandeDeclareState();
 }
 
-class _DemandeScreenState extends State<DemandeScreen> {
+class _DemandeDeclareState extends State<DemandeDeclare> {
   final List<String> _types = [
     "Électricité",
     "Plomberie",
@@ -219,6 +219,18 @@ class _DemandeScreenState extends State<DemandeScreen> {
             onPressed: _envoyerDemande,
             icon: const Icon(Icons.send),
             label: const Text("Envoyer la demande"),
+          ),
+          ElevatedButton.icon(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => DemandesScreen(clientId: clientId),
+                ),
+              );
+            },
+            icon: const Icon(Icons.assignment),
+            label: const Text("Mes demandes"),
           ),
         ],
       ),
